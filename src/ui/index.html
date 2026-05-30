@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Framelink</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-title"><span>🔗</span> Framelink</div>
+        <button type="button" class="icon-btn" id="settings-btn" title="Settings">⚙</button>
+      </header>
+
+      <div class="content" id="content">
+        <div id="view-main">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-state-icon">🖼</div>
+            <p>Select frames or components in Figma to get started</p>
+          </div>
+
+          <div id="frame-section" class="hidden">
+            <div class="section-label row-between">
+              <span id="frame-count-label">Selected Frames (0)</span>
+              <label class="checkbox-row normal-label">
+                <input type="checkbox" id="select-all" checked />
+                All
+              </label>
+            </div>
+            <div class="frame-list" id="frame-list"></div>
+          </div>
+
+          <div id="options-section" class="hidden">
+            <div class="section-label">Options</div>
+            <div class="options-group">
+              <label class="checkbox-row">
+                <input type="checkbox" id="opt-preview" checked />
+                Include preview
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="opt-specs" checked />
+                Include specs (color/font/size)
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="opt-variants" checked />
+                Include variants
+              </label>
+            </div>
+            <div class="select-row" style="margin-top: 12px">
+              <span>Export</span>
+              <select id="export-format">
+                <option value="none">None</option>
+                <option value="json">JSON</option>
+                <option value="markdown">Markdown</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="status-area"></div>
+        </div>
+
+        <div id="view-done" class="done-state hidden">
+          <div class="done-icon">✅</div>
+          <div class="done-title">Docs generated!</div>
+          <div class="done-stats" id="done-stats"></div>
+          <div class="done-actions">
+            <button type="button" class="btn-secondary" id="view-docs-btn">View Docs Page</button>
+            <button type="button" class="btn-secondary hidden" id="export-again-btn">Export</button>
+          </div>
+          <button type="button" class="btn-secondary full-width" id="back-btn" style="margin-top: 12px">
+            Back
+          </button>
+        </div>
+      </div>
+
+      <footer class="footer" id="footer">
+        <button type="button" class="btn-primary" id="generate-btn" disabled>Generate Docs</button>
+        <div class="last-synced hidden" id="last-synced"></div>
+      </footer>
+    </div>
+
+    <div class="settings-overlay hidden" id="settings-overlay">
+      <div class="settings-panel">
+        <div class="settings-header">
+          <span>Settings</span>
+          <button type="button" class="icon-btn" id="settings-close">✕</button>
+        </div>
+        <div class="settings-body">
+          <div class="setting-group">
+            <label>Card style</label>
+            <div class="segmented" data-setting="cardStyle">
+              <button type="button" data-value="minimal">Minimal</button>
+              <button type="button" data-value="detailed" class="active">Detailed</button>
+              <button type="button" data-value="compact">Compact</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>Color theme</label>
+            <div class="segmented" data-setting="colorTheme">
+              <button type="button" data-value="light" class="active">Light</button>
+              <button type="button" data-value="dark">Dark</button>
+            </div>
+          </div>
+          <div class="setting-group">
+            <label>Auto-descriptions</label>
+            <div class="segmented" data-setting="autoDescription">
+              <button type="button" data-value="on" class="active">On</button>
+              <button type="button" data-value="off">Off</button>
+            </div>
+          </div>
+          <button type="button" class="reset-btn" id="reset-settings">Reset to defaults</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>
